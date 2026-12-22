@@ -357,6 +357,8 @@ export const Projects = () => {
                                     alt={`${project.title} preview`}
                                     loading="lazy"
                                     decoding="async"
+                                    width="48"
+                                    height="48"
                                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                                   />
                                 ) : (
@@ -586,6 +588,8 @@ export const Projects = () => {
                             alt={`${project.title} preview`}
                             loading="lazy"
                             decoding="async"
+                            width="640"
+                            height="360"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                         ) : (

@@ -30,12 +30,12 @@ const skills = [
   "Open Source",
 ];
 
-// Generated once at load so the dots don't jump on every re-render.
-const dots = Array.from({ length: 30 }, () => ({
-  left: `${Math.random() * 100}%`,
-  top: `${Math.random() * 100}%`,
-  animation: `slow-drift ${15 + Math.random() * 20}s ease-in-out infinite`,
-  animationDelay: `${Math.random() * 5}s`,
+// Scattered by fixed steps, not Math.random(), so the prerendered HTML matches the browser's render.
+const dots = Array.from({ length: 30 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  top: `${(i * 61) % 100}%`,
+  animation: `slow-drift ${15 + ((i * 7) % 20)}s ease-in-out infinite`,
+  animationDelay: `${i % 5}s`,
 }));
 
 export const Hero = () => {
@@ -44,7 +44,9 @@ export const Hero = () => {
       {/* Bg */}
       <div className="absolute inset-0">
         <img
-          src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
+          src={`${import.meta.env.BASE_URL}hero-bg.webp`}
+          width="1920"
+          height="1080"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
@@ -146,7 +148,9 @@ export const Hero = () => {
               />
               <div className="relative glass rounded-3xl p-2 glow-border">
                 <img
-                  src={`${import.meta.env.BASE_URL}profile-photo.jpg`}
+                  src={`${import.meta.env.BASE_URL}profile-photo-990.webp`}
+                  srcSet={`${import.meta.env.BASE_URL}profile-photo-640.webp 640w, ${import.meta.env.BASE_URL}profile-photo-990.webp 990w`}
+                  sizes="(max-width: 512px) 85vw, 432px"
                   alt="Portrait of Tarek Al Ahmadieh, software engineer"
                   width="448"
                   height="560"

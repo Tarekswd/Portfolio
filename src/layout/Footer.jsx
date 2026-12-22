@@ -38,7 +38,8 @@ export const Footer = () => {
             <a href="#home" className="text-xl font-bold tracking-tight hover:text-primary transition-colors">
               Tatawek<span className="text-primary">.</span>
             </a>
-            <p className="text-sm text-muted-foreground mt-2">
+            {/* The prerendered year can be older than the visitor's */}
+            <p className="text-sm text-muted-foreground mt-2" suppressHydrationWarning>
               © {currentYear} Tarek Al Ahmadieh. All rights reserved.{" "}
               <a
                 href={`${import.meta.env.BASE_URL}privacy.html`}
