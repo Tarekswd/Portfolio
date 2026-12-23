@@ -45,20 +45,6 @@ const projects = [
     },
   },
   {
-    title: "File Converter Platform",
-    category: "Web",
-    outcome: "Converts images between JPEG, PNG and WebP, and Word or text files to PDF",
-    description:
-      "Full-stack file converter with a React frontend and a NestJS API. Uses Sharp for images and LibreOffice for Word files, with JWT sign-in, a PostgreSQL log of every conversion through TypeORM, and Docker Compose to run it all.",
-    image: `${import.meta.env.BASE_URL}projects/project2.png`,
-    tags: ["React", "NestJS", "TypeScript", "PostgreSQL", "Docker", "Sharp"],
-    github: `${GH}/file-converter`,
-    caseStudy: {
-      tradeoff:
-        "Converts each file in memory within the request instead of using a job queue. That keeps the system simple, at the cost of a 20 MB upload limit.",
-    },
-  },
-  {
     title: "Kaggle Playground S6E9 — Top 4.7%",
     category: "AI / ML",
     outcome: "Solo entry ranked 167 / 3,575 worldwide (0.94560 ROC-AUC)",
@@ -229,9 +215,8 @@ export const Projects = () => {
           </h2>
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
             From medical-imaging AI research and Kaggle competitions to
-            full-stack web apps, security & privacy engineering (post-quantum
-            cryptography, Tor/PIR), indie games on itch.io and low-level C
-            projects.
+            security & privacy engineering (post-quantum cryptography,
+            Tor/PIR), indie games on itch.io and low-level C projects.
           </p>
         </header>
 
