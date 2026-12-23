@@ -2,42 +2,81 @@ const experiences = [
   {
     period: "2026 — Present",
     role: "Open-Source Contributor",
-    company: "liboqs · pandas · TraceRoot · OpenSSL",
-    description:
-      "liboqs: Reported unsafe uint8_t* → uint64_t* casts in HQC code (#2684), resolved upstream in HQC v5.1.0 (PR #2692). Proposed fuzzing KEM encapsulation with mutated public keys (#2687); drafted PR #2710 — harness covering all 41 KEMs with 186,000+ executions, 0 findings under OQS_STRICT_WARNINGS. pandas: Bisected a Windows rank discrepancy (#61896) to a PyArrow 21.0.0 bug fixed in 22.0.0; confirmed #59567 persists on 3.1.1. TraceRoot: Reported a Slack alert value/threshold bug (#3090) and prepared a fix with a regression test.",
-    technologies: ["Rust", "C", "liboqs", "Post-Quantum Cryptography", "Fuzzing", "Memory Safety", "pandas", "Python"],
+    company: "Meta mvfst · Mandiant FLOSS · lancelot · liboqs · pandas",
+    points: [
+      { text: "Meta mvfst (QUIC): reported a handshake bug where one lost packet cost about a second. Meta fixed it, and I validated the fix: recovery fell from 1000 ms to 117 ms.", href: "https://github.com/meta/mvfst/issues/490", link: "Issue #490" },
+      { text: "Mandiant FLOSS (malware analysis): fixed wrong offsets reported for Go strings and added two regression tests. Merged.", href: "https://github.com/mandiant/flare-floss/pull/1552", link: "PR #1552" },
+      { text: "lancelot (Rust binary analysis): found that a one-byte file change triggered a 19 GB allocation and a crash. The maintainer added the bounds check I proposed the same day.", href: "https://github.com/williballenthin/lancelot/issues/290", link: "Issue #290" },
+      { text: "QUIC interoperability: built a testbed that reorders and drops packets, and ran it against 16 server implementations.", href: "https://github.com/ptrd/kwik/issues/107", link: "kwik #107" },
+      { text: "liboqs (post-quantum cryptography): reported unsafe casts in the HQC code and wrote a fuzzer for KEM encapsulation, now under review.", href: "https://github.com/open-quantum-safe/liboqs/pull/2710", link: "PR #2710" },
+      { text: "pandas: showed by version testing that a Windows ranking bug came from PyArrow 21.0.0. A core maintainer closed it on that evidence.", href: "https://github.com/pandas-dev/pandas/issues/61896", link: "Issue #61896" },
+    ],
+    technologies: ["Rust", "C", "C++", "Python", "QUIC/TLS", "Post-Quantum Cryptography", "Fuzzing", "Memory Safety"],
     current: true,
   },
   {
+    period: "Dec 2026",
+    role: "Project Coordinator",
+    company: "Bader — AI Job-Matching Platform for Lebanese Talent (AIT)",
+    points: [
+      { text: "Coordinated 7 developers across frontend, backend and AI, from first commit to merged release in 13 days." },
+      { text: "Led the frontend security hardening: sign-in tokens in secure cookies, a Content Security Policy, real account deletion and crash reports without personal data." },
+      { text: "Strengthened sign-in with rate limits, lockouts, signing-key rotation and an audit record of every admin action." },
+      { text: "Planned and delivered the move of the whole frontend from JavaScript to strict TypeScript with no feature loss, plus full Arabic support." },
+    ],
+    technologies: ["TypeScript", "Web App Security", "Content Security Policy", "Release Management", "Code Review"],
+  },
+  {
+    period: "Nov 2026 — Dec 2026",
+    role: "Undergraduate Research Assistant",
+    company: "SIMPACT Lab — Lebanese American University",
+    points: [
+      { text: "Stress-tested a brain tumor segmentation model with a Python framework that simulates realistic MRI degradations, across about 29,000 experiments." },
+      { text: "Compared five search methods. A Gaussian-process search found where the model fails with 25 tests instead of 225 (F1 0.99)." },
+      { text: "First author, with M. Yazbeck, of a paper submitted to Computer Methods and Programs in Biomedicine (December 2026). Code and results are public.", href: "https://doi.org/10.5281/zenodo.25101858", link: "Zenodo" },
+    ],
+    technologies: ["Python", "MONAI", "Gaussian Processes", "BraTS 2021", "BraTS-Africa"],
+  },
+  {
     period: "Jul 2026 — Oct 2026",
-    role: "Full Stack Developer",
+    role: "Full Stack Web Development Intern",
     company: "MednMind",
-    description:
-      "Developed full-stack financial features with React, NestJS, TypeScript, and PostgreSQL (commission/salary settlements, running balances, and custom income/expense tracking). Built financial and patient reporting with cash-flow analytics and configurable date-range filtering. Developed patient management workflows (source tracking, detailed profiles, dashboard-based switching) and diagnosis/medicine autocomplete. Implemented RBAC to restrict access to sensitive medical history. Built patient groups, custom messaging, and per-organization WhatsApp tracking; fixed reminder bugs.",
+    points: [
+      { text: "Built financial features: commission and salary settlements, running balances, income and expense tracking, and cash-flow reports." },
+      { text: "Developed patient management workflows and diagnosis autocomplete with medicine and dosage suggestions." },
+      { text: "Added role-based access control to restrict access to sensitive medical history." },
+      { text: "Built patient groups, custom messaging and WhatsApp usage tracking, and fixed reminder bugs." },
+    ],
     technologies: ["React", "NestJS", "TypeScript", "PostgreSQL", "Prisma ORM", "RBAC", "Reporting"],
   },
   {
     period: "Jun 2026 — Sep 2026",
-    role: "Machine & Deep Learning Project",
+    role: "ML & Deep Learning Engineer and Researcher",
     company: "TogetherforChehim",
-    description:
-      "Machine and deep learning classification of diabetic peripheral neuropathy from plantar pressure data, both binary and 4-class (GC, GD, NL, NS). Compared CatBoost, XGBoost, SVM, Random Forest, and Linear Regression. Designed and trained a custom CNN with Stratified 5-Fold Cross-Validation, adapted ResNet-18 to multi-channel pressure maps, and visualized model attention with SHAP, Grad-CAM, Grad-CAM++, and Occlusion Sensitivity.",
+    points: [
+      { text: "Classified diabetic neuropathy from plantar pressure data, as binary and 4-class tasks, comparing five classical models." },
+      { text: "Designed a custom CNN with stratified 5-fold cross-validation and adapted ResNet-18 to multi-channel pressure maps." },
+      { text: "Explained the predictions with SHAP, Grad-CAM, Grad-CAM++ and occlusion sensitivity." },
+    ],
     technologies: ["Python", "CNN", "ResNet-18", "CatBoost", "XGBoost", "SHAP", "Grad-CAM"],
   },
   {
     period: "Apr 2026 — Jul 2026",
     role: "Full Stack Web Development Intern",
     company: "MednMind",
-    description:
-      "Developed the Admin Dashboard with responsive frontend and backend APIs for user management, patient statistics, and trial period administration. Built the Report Page with Revenue, Staff, and Insurance reports, creating frontend components and extending backend APIs and database queries.",
+    points: [
+      { text: "Delivered the admin dashboard and its APIs: user management, patient statistics and trial periods." },
+      { text: "Built the report page with revenue, staff and insurance reports, from database queries to frontend." },
+    ],
     technologies: ["React", "NestJS", "TypeScript", "PostgreSQL", "Admin Dashboard", "Backend APIs"],
   },
   {
     period: "2025 — Present",
     role: "Game Developer",
     company: "Freelance",
-    description:
-      "Designed and developed indie games using Godot and GDScript, including Dereled (a 2D Mario-inspired platformer with responsive mechanics and boss fights), Runeblade (a top-down survival adventure with pixel art), and Golfyio (a fast-paced action-RPG golf game with special abilities and combat). Responsible for game mechanics, physics, level design, and release.",
+    points: [
+      { text: "Designed, built and released indie games in Godot: Dereled (2D platformer), Runeblade (survival adventure) and Golfyio (action-RPG golf).", href: "https://tatawek.itch.io/", link: "Play on itch.io" },
+    ],
     technologies: ["Godot", "GDScript", "Game Design", "Level Design", "2D Physics"],
     current: true,
   },
@@ -77,8 +116,8 @@ export const Experience = () => {
             className="text-muted-foreground
            animate-fade-in animation-delay-200"
           >
-            My open-source security contributions, full-stack production systems,
-            medical machine learning research, and freelance work.
+            Full-stack products, open-source security fixes and medical machine
+            learning research, with links to the public work.
           </p>
         </div>
 
@@ -104,7 +143,7 @@ export const Experience = () => {
                 {/* Content */}
                 <div
                   className={`pl-8 md:pl-0 ${idx % 2 === 0
-                    ? "md:pr-16 md:text-right"
+                    ? "md:pr-16"
                     : "md:col-start-2 md:pl-16"
                     }`}
                 >
@@ -116,12 +155,28 @@ export const Experience = () => {
                     </span>
                     <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
                     <p className="text-muted-foreground">{exp.company}</p>
-                    <p className="text-sm text-muted-foreground mt-4">
-                      {exp.description}
-                    </p>
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-sm text-muted-foreground marker:text-primary">
+                      {exp.points.map((point) => (
+                        <li key={point.text}>
+                          {point.text}
+                          {point.href && (
+                            <>
+                              {" "}
+                              <a
+                                href={point.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                              >
+                                {point.link}
+                              </a>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                     <div
-                      className={`flex flex-wrap gap-2 mt-4 ${idx % 2 === 0 ? "md:justify-end" : ""
-                        }`}
+                      className="flex flex-wrap gap-2 mt-4"
                     >
                       {exp.technologies.map((tech, techIdx) => (
                         <span

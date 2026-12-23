@@ -73,7 +73,7 @@ export const Education = () => {
                 <div
                   className={`pl-8 md:pl-0 ${
                     idx % 2 === 0
-                      ? "md:pr-16 md:text-right"
+                      ? "md:pr-16"
                       : "md:col-start-2 md:pl-16"
                   }`}
                 >
@@ -91,9 +91,7 @@ export const Education = () => {
                       {edu.description}
                     </p>
                     <div
-                      className={`flex flex-wrap gap-2 mt-4 ${
-                        idx % 2 === 0 ? "md:justify-end" : ""
-                      }`}
+                      className="flex flex-wrap gap-2 mt-4"
                     >
                       {edu.technologies.map((tech, techIdx) => (
                         <span

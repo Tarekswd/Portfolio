@@ -11,13 +11,13 @@ const highlights = [
     icon: ShieldCheck,
     title: "Security & Open-Source",
     description:
-      "Post-quantum cryptography (liboqs), fuzzing KEM encapsulation, memory safety auditing, and PIR-based privacy systems in Rust. Contributor to liboqs, pandas, and TraceRoot.",
+      "Post-quantum cryptography (liboqs), QUIC/TLS, fuzzing and web app hardening. Fixes merged in Mandiant FLOSS, and a QUIC bug I reported fixed by Meta.",
   },
   {
     icon: Brain,
     title: "AI & Medical Deep Learning",
     description:
-      "PyTorch, MONAI, and CNN architectures for medical imaging (BraTS 2021) and neuropathy diagnosis. Top 4.7% finish in Kaggle Playground.",
+      "PyTorch, MONAI, and CNN architectures for brain tumor segmentation and neuropathy classification. First-author paper submitted, and a top 4.7% finish in Kaggle Playground.",
   },
   {
     icon: Terminal,
@@ -56,39 +56,20 @@ export const About = () => {
 
             <div className="space-y-4 text-muted-foreground animate-fade-in animation-delay-200 leading-relaxed text-sm sm:text-base">
               <p>
-                I am a full-stack software engineer, security researcher, and machine learning developer
-                with a growing track record in open-source contributions and production systems.
-                My work spans responsive frontend architecture, high-throughput backend services,
-                post-quantum cryptography, and applied deep learning.
+                I build web apps end to end with React, NestJS, TypeScript and PostgreSQL. At <strong className="text-foreground font-semibold">MednMind</strong> I
+                shipped financial reporting, patient workflows and access control for medical records. On <strong className="text-foreground font-semibold">Bader</strong>,
+                an AI job-matching platform, I coordinated 7 developers from first commit to release in 13 days.
               </p>
 
               <p>
-                As a contributor to <strong className="text-foreground font-semibold">liboqs (Open Quantum Safe)</strong>,{" "}
-                I reported unsafe memory casts in HQC code, proposed and drafted a fuzzing harness covering all 41 KEMs with 186,000+ executions and zero findings,
-                and bisected a Windows bug in <strong className="text-foreground font-semibold">pandas</strong> traced to a PyArrow regression.
-                I also reported and prepared a fix for a Slack alerting bug in <strong className="text-foreground font-semibold">TraceRoot</strong>.
+                Security is the other half of my work. I reported a QUIC handshake bug that <strong className="text-foreground font-semibold">Meta</strong> fixed, had a
+                fix merged into <strong className="text-foreground font-semibold">Mandiant FLOSS</strong>, and contribute to post-quantum cryptography in <strong className="text-foreground font-semibold">liboqs</strong>.
               </p>
 
               <p>
-                During my software engineering roles at <strong className="text-foreground font-semibold">MednMind</strong>,
-                I engineered production financial settlement features, real-time cash-flow reporting, patient care workflows,
-                and role-based access control (RBAC) using <strong className="text-foreground font-semibold">React</strong>,{" "}
-                <strong className="text-foreground font-semibold">NestJS</strong>,{" "}
-                <strong className="text-foreground font-semibold">TypeScript</strong>, and{" "}
-                <strong className="text-foreground font-semibold">PostgreSQL</strong>.
-              </p>
-
-              <p>
-                Beyond full-stack web applications, I build privacy-preserving systems in{" "}
-                <strong className="text-foreground font-semibold">Rust</strong> (Tor/Arti onion services, PIR), conduct deep learning research
-                in medical diagnostics, and have published indie games in <strong className="text-foreground font-semibold">Godot</strong>.
-                I approach every project with an emphasis on clean architecture, verifiable benchmarks, and real-world impact.
-              </p>
-
-              <p>
-                Currently completing my <strong className="text-foreground font-semibold">Bachelor of Business Computer</strong> at{" "}
-                the <strong className="text-foreground font-semibold">Lebanese University (Faculty of Technology, Abey)</strong>,
-                I combine rigorous computer science fundamentals with practical business problem solving.
+                I also research medical AI. At the <strong className="text-foreground font-semibold">SIMPACT Lab</strong> of the Lebanese American University I mapped where
+                a brain tumor segmentation model fails, and I am first author of the paper we submitted in December
+                2026. I am completing a Bachelor of Business Computer at the Lebanese University.
               </p>
 
               <div className="pt-2">
@@ -102,12 +83,6 @@ export const About = () => {
                   <span className="group-hover:translate-y-0.5 transition-transform">&darr;</span>
                 </a>
               </div>
-            </div>
-
-            <div className="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
-              <p className="text-base sm:text-lg font-medium italic text-foreground">
-                "Bridging full-stack engineering with security research, medical deep learning, and open-source contributions — building software that is scalable, intelligent, and crafted for real-world impact."
-              </p>
             </div>
           </div>
 

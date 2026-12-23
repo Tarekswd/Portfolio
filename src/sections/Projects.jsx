@@ -27,6 +27,7 @@ const projects = [
     description:
       "Open-source search system built on Tor/Arti onion services using Private Information Retrieval (PIR). Designed to keep users' queries hidden from any single honest-but-curious server under the specified PIR assumptions. Authored the threat model and security documentation, separating intended privacy properties from formally established guarantees.",
     tags: ["Rust", "Tor", "Arti", "PIR", "Privacy", "Cryptography"],
+    image: `${import.meta.env.BASE_URL}projects/ASAC.svg`,
     github: `${GH}/ASAC`,
     caseStudy: {
       badge: "Security / Privacy Engineering",

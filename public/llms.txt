@@ -1,4 +1,4 @@
-# Tarek Al Ahmadieh — Software Engineer | Security • Machine Learning • Full-Stack • Open-Source Contributor
+# Tarek Al Ahmadieh — Freelance Full-Stack Developer | Security • Machine Learning • Open-Source Contributor
 
 > Portfolio: https://www.tatawek.com/
 > Contact: tarek.ahmadieh2006@gmail.com
@@ -7,16 +7,25 @@
 > LinkedIn: https://www.linkedin.com/in/tarek-ahmadieh-05b4a3227/
 
 ## Professional Overview
-Tarek Al Ahmadieh is a software engineer specializing in security, post-quantum cryptography, machine learning, and full-stack systems. He contributes actively to prominent open-source projects (liboqs, pandas, TraceRoot) and builds production web applications, privacy-preserving search protocols, and medical deep learning solutions.
+Tarek Al Ahmadieh is a freelance full-stack developer in Lebanon, available remotely for contract work. He builds web apps with React, NestJS, TypeScript and PostgreSQL, finds and fixes bugs in open-source security and networking tools, and researches medical AI.
 
-## Experience & Open-Source Contributions
-- **Open-Source Contributor (liboqs, pandas, TraceRoot, OpenSSL)**:
-  - liboqs (Open Quantum Safe): Reported unsafe uint8_t* -> uint64_t* casts in HQC code (#2684), resolved upstream in HQC v5.1.0 update (PR #2692). Proposed fuzzing KEM encapsulation with mutated public keys (#2687); authored draft PR #2710 (harness covering all 41 KEMs: 186,000+ executions, 0 findings under OQS_STRICT_WARNINGS).
-  - pandas: Bisected a Windows rank discrepancy (#61896) to a PyArrow bug fixed in 22.0.0; confirmed #59567 persists on 3.1.1 and main.
-  - TraceRoot: Reported Slack alert value/threshold bug (#3090) with prepared fix and regression test.
-- **MednMind (Jul 2026 – Oct 2026)**: Full Stack Developer — financial settlement features (commissions, running balances), cash-flow reporting, patient workflows, diagnosis autocomplete, RBAC access control, WhatsApp usage tracking.
-- **TogetherforChehim (Jun 2026 – Sep 2026)**: Machine & Deep Learning Project — binary & 4-class diabetic neuropathy classification from plantar pressure data (CatBoost, XGBoost, custom CNN, ResNet-18, SHAP, Grad-CAM).
-- **MednMind (Apr 2026 – Jul 2026)**: Full Stack Web Development Intern — admin dashboard and revenue/staff/insurance report APIs.
+## Experience
+- **Bader, AI Job-Matching Platform for Lebanese Talent (AIT) (Dec 2026)**: Project Coordinator. Coordinated 7 developers from first commit to merged release in 13 days; led frontend security hardening (secure cookies, Content Security Policy, account deletion) and the migration of the frontend to strict TypeScript; full Arabic support.
+- **SIMPACT Lab, Lebanese American University (Nov 2026 – Dec 2026)**: Undergraduate Research Assistant. Stress-tested a brain tumor segmentation model under simulated MRI degradations (about 29,000 experiments); a Gaussian-process search found the failure region with 25 tests instead of 225 (F1 0.99).
+- **MednMind (Jul 2026 – Oct 2026)**: Full Stack Web Development Intern. Financial settlements, cash-flow reporting, patient workflows, diagnosis autocomplete, role-based access control, WhatsApp usage tracking.
+- **TogetherforChehim (Jun 2026 – Sep 2026)**: ML & Deep Learning Engineer and Researcher. Binary and 4-class diabetic neuropathy classification from plantar pressure data (CatBoost, XGBoost, custom CNN, ResNet-18, SHAP, Grad-CAM).
+- **MednMind (Apr 2026 – Jul 2026)**: Full Stack Web Development Intern. Admin dashboard and revenue, staff and insurance reports.
+
+## Open-Source Contributions
+- **Meta mvfst (QUIC)**: Reported a handshake bug where one lost packet cost about 1 s; fixed by Meta, fix validated (recovery 1000 ms to 117 ms). https://github.com/meta/mvfst/issues/490
+- **Mandiant FLOSS**: Fixed wrong offsets for Go stackstrings, with two regression tests; merged. https://github.com/mandiant/flare-floss/pull/1552
+- **lancelot**: Reported an unbounded table size that caused a 19 GB allocation and abort; the maintainer merged the proposed bounds check the same day. https://github.com/williballenthin/lancelot/issues/290
+- **QUIC interoperability**: Tested 16 server implementations with reordered and dropped packets. https://github.com/ptrd/kwik/issues/107
+- **liboqs (Open Quantum Safe)**: Reported unsafe casts in HQC code (#2684); KEM encapsulation fuzzer under review. https://github.com/open-quantum-safe/liboqs/pull/2710
+- **pandas**: Bisected a Windows rank bug to PyArrow 21.0.0. https://github.com/pandas-dev/pandas/issues/61896
+
+## Publications
+- T. Al Ahmadieh, M. Yazbeck. "Mapping where a brain tumor segmentation model fails under combined MRI degradations, with Gaussian-process boundary search." Submitted to Computer Methods and Programs in Biomedicine, December 2026. Code and results: https://doi.org/10.5281/zenodo.25101858
 
 ## Key Projects
 - **ASAC — Privacy-Preserving Onion-Service Search**: Built in Rust on Tor/Arti onion services using Private Information Retrieval (PIR) to keep queries hidden from honest-but-curious servers.
@@ -26,8 +35,8 @@ Tarek Al Ahmadieh is a software engineer specializing in security, post-quantum 
 
 ## Technical Skills
 - **Languages**: C, C++, Rust, Python, JavaScript, TypeScript, Assembly x86.
-- **Security & Systems**: Post-Quantum Cryptography (liboqs), Fuzzing, Memory Safety, PIR, Tor/Arti, RBAC.
-- **AI / Machine Learning**: PyTorch, MONAI, XGBoost, CatBoost, LightGBM, SHAP, Grad-CAM.
+- **Security & Systems**: QUIC/TLS, Web App Security (CSP, Auth Hardening), Binary & Malware Analysis Tooling, Post-Quantum Cryptography (liboqs), Fuzzing, Memory Safety, PIR, Tor/Arti, RBAC.
+- **AI / Machine Learning**: PyTorch, MONAI, XGBoost, CatBoost, LightGBM, SHAP, Grad-CAM, Gaussian Processes.
 - **Frontend**: React, Tailwind CSS.
 - **Backend & Databases**: Nest.js, Prisma ORM, PostgreSQL.
 - **Tools**: Git & GitHub, Docker.

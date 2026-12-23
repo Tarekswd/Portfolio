@@ -30,6 +30,13 @@ const skills = [
   "Open Source",
 ];
 
+const proof = [
+  { title: "Bug fixed by Meta", detail: "I reported a QUIC handshake bug where one lost packet cost a second", href: "https://github.com/meta/mvfst/issues/490" },
+  { title: "Merged at Mandiant", detail: "My fix is in FLOSS, their malware analysis tool", href: "https://github.com/mandiant/flare-floss/pull/1552" },
+  { title: "Released in 13 days", detail: "Coordinated 7 developers on an AI job-matching platform", href: "#experience" },
+  { title: "First-author research", detail: "Paper on brain tumor AI submitted, with code and results public", href: "https://doi.org/10.5281/zenodo.25101858" },
+];
+
 // Scattered by fixed steps, not Math.random(), so the prerendered HTML matches the browser's render.
 const dots = Array.from({ length: 30 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
@@ -74,23 +81,21 @@ export const Hero = () => {
             <div className="animate-fade-in">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Full-Stack • Security • AI/ML • Open-Source
+                Freelance full-stack developer for hire
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Crafting <span className="text-primary glow-text">digital</span>
-                <br />
-                experiences with
+                Full-stack <span className="text-primary glow-text">web apps,</span>
                 <br />
                 <span className="font-serif italic font-normal text-white">
-                  precision.
+                  built to be secure.
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I am <strong className="text-foreground font-semibold">Tarek Al Ahmadieh</strong> — a Full-Stack Developer &amp; Software Engineer specializing in React, NestJS, Rust, and C. I build scalable web systems, contribute to open-source security projects (post-quantum cryptography, fuzzing), and conduct medical deep learning research.
+                Hi, I am <strong className="text-foreground font-semibold">Tarek Al Ahmadieh</strong> — a freelance full-stack developer in Lebanon, available remotely for contract work. I build web apps with React, NestJS and PostgreSQL. I also find and fix bugs in open-source security and networking tools, and research medical AI.
               </p>
             </div>
 
@@ -166,17 +171,29 @@ export const Hero = () => {
                     </span>
                   </div>
                 </div>
-                {/* Stats Badge */}
-                <div className="absolute -top-3 sm:-top-4 -left-2 sm:-left-4 glass rounded-xl px-3 sm:px-4 py-2 sm:py-3 animate-float animation-delay-500 shadow-lg">
-                  <div className="text-xl sm:text-2xl font-bold text-primary">2+</div>
-                  <div className="text-[11px] sm:text-xs text-primary">
-                    Years Exp.
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Proof */}
+        <ul aria-label="Highlights" className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {proof.map((item) => (
+            <li key={item.title}>
+              <a
+                href={item.href}
+                {...(item.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                className="block h-full glass rounded-2xl p-5 hover:border-primary/50 transition-colors"
+              >
+                <span className="flex items-center justify-between gap-2 font-semibold text-primary">
+                  {item.title}
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </span>
+                <span className="block mt-2 text-sm text-muted-foreground">{item.detail}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
         {/* Skills Section */}
         <div className="mt-20 animate-fade-in animation-delay-600">

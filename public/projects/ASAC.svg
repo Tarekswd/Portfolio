@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Inter, Arial, sans-serif" text-anchor="middle">
+  <rect width="1200" height="600" fill="#0f1418"/>
+  <g fill="none" stroke="#20b2a6" stroke-width="4">
+    <path d="M330 270h110M760 270h110" stroke-dasharray="12 10"/>
+    <circle cx="600" cy="270" r="150" opacity=".3"/>
+    <circle cx="600" cy="270" r="105" opacity=".6"/>
+    <circle cx="600" cy="270" r="60"/>
+    <rect x="130" y="205" width="200" height="130" rx="16"/>
+    <rect x="870" y="205" width="200" height="130" rx="16"/>
+  </g>
+  <g fill="#f0f2f5" font-size="34" font-weight="600">
+    <text x="230" y="282">Query</text>
+    <text x="600" y="282">Tor</text>
+    <text x="970" y="282">PIR server</text>
+  </g>
+  <text x="600" y="520" fill="#20b2a6" font-size="44" font-weight="700">ASAC: private onion-service search</text>
+</svg>
