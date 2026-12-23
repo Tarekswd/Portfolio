@@ -7,6 +7,7 @@ const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
+  { href: `${import.meta.env.BASE_URL}writing.html`, label: "Write-ups" },
 ];
 
 export const Navbar = () => {
@@ -34,7 +35,7 @@ export const Navbar = () => {
               <a
                 href={link.href}
                 key={index}
-                className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
+                className="px-2 lg:px-4 py-2 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
               >
                 {link.label}
               </a>

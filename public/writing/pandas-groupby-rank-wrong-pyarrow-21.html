@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pandas groupby rank wrong on Windows? PyArrow 21</title>
+  <meta name="description" content="pandas groupby().rank() returns wrong ranks on Windows with PyArrow 21.0.0. Versions 20 and 22 onwards are correct. How to check, and how to fix it." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../writing/style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="pandas groupby rank wrong on Windows? PyArrow 21" />
+  <meta property="og:description" content="pandas groupby().rank() returns wrong ranks on Windows with PyArrow 21.0.0. Versions 20 and 22 onwards are correct. How to check, and how to fix it." />
+  <meta property="og:url" content="https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0",
+  "description": "pandas groupby().rank() returns wrong ranks on Windows with PyArrow 21.0.0. Versions 20 and 22 onwards are correct. How to check, and how to fix it.",
+  "url": "https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html",
+  "mainEntityOfPage": "https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html",
+  "image": "https://www.tatawek.com/og-image.jpg",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "keywords": [
+    "pandas",
+    "PyArrow",
+    "Python",
+    "Windows"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  }
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="../">Tarek Al Ahmadieh</a><a href="../writing.html">All write-ups</a></nav>
+<article>
+<h1>pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</h1>
+<p class="meta">By <a href="../">Tarek Al Ahmadieh</a>, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="answer"><strong>Short version:</strong> if <code>groupby().rank()</code> gives wrong ranks on Windows with
+PyArrow-backed columns, check your PyArrow version. Only 21.0.0 gave wrong results in my tests. Upgrade to 22.0.0 or later.</p>
+
+<h2>Check whether you are affected</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 6"><pre><code>import pandas as pd
+import pyarrow as pa
+
+print(pa.__version__)
+df = pd.DataFrame({'a': [3, 6, 1, 1, None, 6]}, dtype='Int64[pyarrow]')
+df['a_mask'] = df['a'].isna()
+print(df.groupby('a_mask').rank(method='min')['a'].tolist())</code></pre></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Correct and wrong output"><table>
+<thead><tr><th scope="col">Result</th><th scope="col">Ranks</th></tr></thead>
+<tbody>
+<tr><td>Correct</td><td>3, 4, 1, 1, missing, 4</td></tr>
+<tr><td>Wrong</td><td>4, 1, 1, 1, missing, 5</td></tr>
+</tbody>
+</table></div>
+<p>The wrong version gives the two sixes different ranks, 1 and 5. There is no error message.</p>
+
+<h2>Which versions are wrong</h2>
+<p>I ran the example from the pandas issue on Windows with five versions of PyArrow:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results for each PyArrow version"><table>
+<thead><tr><th scope="col">PyArrow</th><th scope="col">pandas</th><th scope="col">Python</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>20.0.0</td><td>2.3.1</td><td>3.13.9</td><td>Correct</td></tr>
+<tr><td><strong>21.0.0</strong></td><td>2.3.1</td><td>3.13.9</td><td><strong>Wrong</strong></td></tr>
+<tr><td>22.0.0</td><td>2.3.1</td><td>3.13.9</td><td>Correct</td></tr>
+<tr><td>23.0.0</td><td>2.3.1</td><td>3.13.9</td><td>Correct</td></tr>
+<tr><td>26.0.1</td><td>3.1.1</td><td>3.14.8</td><td>Correct</td></tr>
+</tbody>
+</table></div>
+<p>pandas stayed at 2.3.1 while only PyArrow changed, so the bug was in PyArrow and not in pandas. The original report says Linux gave
+the correct result with the same versions.</p>
+
+<h2>Fix it</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 7"><pre><code>pip install --upgrade "pyarrow&gt;=22"</code></pre></div>
+<p>If you cannot upgrade, block the bad version in your requirements with <code>pyarrow!=21.0.0</code>. Then recalculate any ranks you
+saved from Windows with that version.</p>
+
+<h2>Source</h2>
+<ul><li><a href="https://github.com/pandas-dev/pandas/issues/61896">pandas issue #61896</a>: the original report by a pandas maintainer
+and my version tests. It was closed as a PyArrow issue.</li></ul>
+</article>
+<footer>
+<p>I am a full-stack developer and security and machine learning researcher in Lebanon, working remotely.
+<a href="../#contact">Contact me</a> about a project or research.</p>
+<h2>More write-ups</h2>
+<ul>
+<li><a href="quic-lost-clienthello-packet.html">Why one lost packet cost a QUIC handshake a full second</a></li>
+<li><a href="nestjs-file-upload-command-injection.html">How a file name could run commands in my NestJS upload API</a></li>
+<li><a href="one-byte-19gb-allocation-pe-parser.html">One changed byte made a Rust PE parser ask for 19 GB</a></li>
+<li><a href="kaggle-s6e9-feature-ladder.html">Kaggle Playground S6E9: which features really raised the score</a></li>
+</ul>
+</footer>
+  </main>
+</body>
+
+</html>

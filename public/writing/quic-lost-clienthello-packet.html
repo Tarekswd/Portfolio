@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why one lost QUIC packet cost a full second (mvfst)</title>
+  <meta name="description" content="A QUIC ClientHello split over two packets stalled for 1 second if one was lost. How I measured it in Meta&#x27;s mvfst, and the results after Meta&#x27;s fix." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing/quic-lost-clienthello-packet.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../writing/style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="Why one lost QUIC packet cost a full second (mvfst)" />
+  <meta property="og:description" content="A QUIC ClientHello split over two packets stalled for 1 second if one was lost. How I measured it in Meta&#x27;s mvfst, and the results after Meta&#x27;s fix." />
+  <meta property="og:url" content="https://www.tatawek.com/writing/quic-lost-clienthello-packet.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why one lost packet cost a QUIC handshake a full second",
+  "description": "A QUIC ClientHello split over two packets stalled for 1 second if one was lost. How I measured it in Meta's mvfst, and the results after Meta's fix.",
+  "url": "https://www.tatawek.com/writing/quic-lost-clienthello-packet.html",
+  "mainEntityOfPage": "https://www.tatawek.com/writing/quic-lost-clienthello-packet.html",
+  "image": "https://www.tatawek.com/og-image.jpg",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "keywords": [
+    "QUIC",
+    "TLS",
+    "mvfst",
+    "Post-quantum cryptography"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  }
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="../">Tarek Al Ahmadieh</a><a href="../writing.html">All write-ups</a></nav>
+<article>
+<h1>Why one lost packet cost a QUIC handshake a full second</h1>
+<p class="meta">By <a href="../">Tarek Al Ahmadieh</a>, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="answer"><strong>Short version:</strong> when a QUIC ClientHello was split over two packets and one was lost,
+Meta's mvfst server stayed silent until the client gave up waiting, about 1 second later. I reported it, Meta fixed it, and in my
+rerun the extra delay fell from 1000 ms to 117 ms or 311 ms, depending on which half was lost.</p>
+
+<h2>Why the ClientHello is split now</h2>
+<p>A post-quantum key share such as X25519MLKEM768 pushes the ClientHello, the first message of the handshake, past the size of one
+datagram. The client then sends it as two Initial packets, and either one can be lost.</p>
+
+<h2>What I measured</h2>
+<p>A relay changed only the client's first two datagrams. The client was Quinn, the round trip was 100 ms, and I ran 20 handshakes
+for each case. The numbers are the median extra time compared with a normal handshake.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Extra handshake time before the fix"><table>
+<thead><tr><th scope="col">First two datagrams</th><th scope="col">mvfst</th><th scope="col">quic-go, quiche, picoquic, xquic</th></tr></thead>
+<tbody>
+<tr><td>Swapped, 20 ms apart</td><td>+20 ms</td><td>+19 to +20 ms</td></tr>
+<tr><td>Second delayed 50 ms</td><td>+50 ms</td><td>+49 ms</td></tr>
+<tr><td>First dropped</td><td><strong>+1000 ms</strong></td><td>+117 to +119 ms</td></tr>
+<tr><td>Second dropped</td><td><strong>+1001 ms</strong></td><td>+311 to +316 ms</td></tr>
+</tbody>
+</table></div>
+<p>Reordering was fine. Only loss was slow.</p>
+
+<h2>The cause</h2>
+<p>The packet capture showed the server sending nothing after it received half of the ClientHello. RFC 9000 section 13.2.1 says an
+endpoint must acknowledge Initial packets immediately. Without that acknowledgement the client has no round-trip measurement, so it
+waits for its first probe timeout, about 1 second with the default settings.</p>
+<p>The GitHub user gabrielchangamire-arch traced it in the code: mvfst skips acknowledgement-only Initial packets because its reply
+normally carries the acknowledgement. With half of the ClientHello missing, there is no reply to carry it.</p>
+
+<h2>After the fix</h2>
+<p>Meta's fix acknowledges the half that arrived while the server waits for the rest. I ran the same tests against it:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Extra handshake time before and after the fix"><table>
+<thead><tr><th scope="col">Build</th><th scope="col">First dropped</th><th scope="col">Second dropped</th><th scope="col">Completed</th></tr></thead>
+<tbody>
+<tr><td>Before</td><td>+1000 ms</td><td>+1000 ms</td><td>120 of 120</td></tr>
+<tr><td>After</td><td><strong>+117 ms</strong></td><td><strong>+311 ms</strong></td><td>120 of 120</td></tr>
+</tbody>
+</table></div>
+<p>The new acknowledgement is only 51 to 52 bytes, and normal handshakes did not change.</p>
+<p>The two cases differ because of the client. If the first half is lost, the acknowledgement covers a later packet, so the client can
+tell that the earlier one is missing. If the second half is lost, nothing shows a gap, so the client waits for a probe timeout. That
+timeout is now based on the measured round trip.</p>
+
+<h2>If you run a QUIC server</h2>
+<ul>
+<li>Test with a ClientHello that spans two packets, and drop each half in turn.</li>
+<li>A jump of about 1 second points to a missing acknowledgement.</li>
+<li>The Java server kwik showed the same pattern. Its maintainer has confirmed the issue, and it was still open on 2026-12-23.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/meta/mvfst/issues/490">mvfst issue #490</a>: the report, the discussion and both sets of results</li>
+<li><a href="https://github.com/meta/mvfst/commit/ff6a517fdd0e007f807380512d5e6a713e57a2dd">The fix in mvfst</a></li>
+<li><a href="https://github.com/ptrd/kwik/issues/107">kwik issue #107</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9000.html#section-13.2.1">RFC 9000, section 13.2.1</a></li>
+</ul>
+</article>
+<footer>
+<p>I am a full-stack developer and security and machine learning researcher in Lebanon, working remotely.
+<a href="../#contact">Contact me</a> about a project or research.</p>
+<h2>More write-ups</h2>
+<ul>
+<li><a href="nestjs-file-upload-command-injection.html">How a file name could run commands in my NestJS upload API</a></li>
+<li><a href="one-byte-19gb-allocation-pe-parser.html">One changed byte made a Rust PE parser ask for 19 GB</a></li>
+<li><a href="pandas-groupby-rank-wrong-pyarrow-21.html">pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</a></li>
+<li><a href="kaggle-s6e9-feature-ladder.html">Kaggle Playground S6E9: which features really raised the score</a></li>
+</ul>
+</footer>
+  </main>
+</body>
+
+</html>

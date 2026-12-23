@@ -29,6 +29,13 @@ Available for:
 - **liboqs (Open Quantum Safe)**: Reported unsafe casts in HQC code (#2684); KEM encapsulation fuzzer under review. https://github.com/open-quantum-safe/liboqs/pull/2710
 - **pandas**: Bisected a Windows rank bug to PyArrow 21.0.0. https://github.com/pandas-dev/pandas/issues/61896
 
+## Write-ups
+- [Why one lost packet cost a QUIC handshake a full second](https://www.tatawek.com/writing/quic-lost-clienthello-packet.html): A QUIC ClientHello split over two packets stalled for 1 second if one was lost. How I measured it in Meta's mvfst, and the results after Meta's fix.
+- [How a file name could run commands in my NestJS upload API](https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html): My NestJS file converter put the upload's file extension into a shell command. How the command injection worked, and the fix with spawn and content checks.
+- [One changed byte made a Rust PE parser ask for 19 GB](https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html): A malformed Windows file made the Rust library lancelot allocate 19 GB and abort. How the unchecked Control Flow Guard count caused it, and the fix.
+- [pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0](https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html): pandas groupby().rank() returns wrong ranks on Windows with PyArrow 21.0.0. Versions 20 and 22 onwards are correct. How to check, and how to fix it.
+- [Kaggle Playground S6E9: which features really raised the score](https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html): Digit features and in-fold target encoding raised one LightGBM from 0.94186 to 0.94550 AUC in Kaggle Playground S6E9. Each step measured on its own.
+
 ## Publications
 - T. Al Ahmadieh, M. Yazbeck. "Mapping where a brain tumor segmentation model fails under combined MRI degradations, with Gaussian-process boundary search." Submitted to Computer Methods and Programs in Biomedicine, December 2026. Code and results: https://doi.org/10.5281/zenodo.25101858
 

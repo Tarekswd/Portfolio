@@ -4,12 +4,12 @@ const experiences = [
     role: "Open-Source Contributor",
     company: "Meta mvfst · Mandiant FLOSS · lancelot · liboqs · pandas",
     points: [
-      { text: "Meta mvfst (QUIC): reported a handshake bug where one lost packet cost about a second. Meta fixed it, and I validated the fix: recovery fell from 1000 ms to 117 ms.", href: "https://github.com/meta/mvfst/issues/490", link: "Issue #490" },
+      { text: "Meta mvfst (QUIC): reported a handshake bug where one lost packet cost about a second. Meta fixed it, and I validated the fix: recovery fell from 1000 ms to 117 ms.", href: "https://github.com/meta/mvfst/issues/490", link: "Issue #490", writeup: "quic-lost-clienthello-packet" },
       { text: "Mandiant FLOSS (malware analysis): fixed wrong offsets reported for Go strings and added two regression tests. Merged.", href: "https://github.com/mandiant/flare-floss/pull/1552", link: "PR #1552" },
-      { text: "lancelot (Rust binary analysis): found that a one-byte file change triggered a 19 GB allocation and a crash. The maintainer added the bounds check I proposed the same day.", href: "https://github.com/williballenthin/lancelot/issues/290", link: "Issue #290" },
+      { text: "lancelot (Rust binary analysis): found that a one-byte file change triggered a 19 GB allocation and a crash. The maintainer added the bounds check I proposed the same day.", href: "https://github.com/williballenthin/lancelot/issues/290", link: "Issue #290", writeup: "one-byte-19gb-allocation-pe-parser" },
       { text: "QUIC interoperability: built a testbed that reorders and drops packets, and ran it against 16 server implementations.", href: "https://github.com/ptrd/kwik/issues/107", link: "kwik #107" },
       { text: "liboqs (post-quantum cryptography): reported unsafe casts in the HQC code and wrote a fuzzer for KEM encapsulation, now under review.", href: "https://github.com/open-quantum-safe/liboqs/pull/2710", link: "PR #2710" },
-      { text: "pandas: showed by version testing that a Windows ranking bug came from PyArrow 21.0.0. A core maintainer closed it on that evidence.", href: "https://github.com/pandas-dev/pandas/issues/61896", link: "Issue #61896" },
+      { text: "pandas: showed by version testing that a Windows ranking bug came from PyArrow 21.0.0. A core maintainer closed it on that evidence.", href: "https://github.com/pandas-dev/pandas/issues/61896", link: "Issue #61896", writeup: "pandas-groupby-rank-wrong-pyarrow-21" },
     ],
     technologies: ["Rust", "C", "C++", "Python", "QUIC/TLS", "Post-Quantum Cryptography", "Fuzzing", "Memory Safety"],
     current: true,
@@ -169,6 +169,18 @@ export const Experience = () => {
                                 className="text-primary underline underline-offset-4 hover:text-primary/80"
                               >
                                 {point.link}
+                              </a>
+                            </>
+                          )}
+                          {point.writeup && (
+                            <>
+                              {" · "}
+                              <a
+                                href={`${import.meta.env.BASE_URL}writing/${point.writeup}.html`}
+                                aria-label={`Write-up: ${point.link}`}
+                                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                              >
+                                Write-up
                               </a>
                             </>
                           )}

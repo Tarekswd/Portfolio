@@ -53,6 +53,7 @@ const projects = [
     image: `${import.meta.env.BASE_URL}projects/project2.png`,
     tags: ["React", "NestJS", "TypeScript", "PostgreSQL", "GraphQL", "Docker"],
     github: `${GH}/file-converter`,
+    writeup: "nestjs-file-upload-command-injection",
     caseStudy: {
       tradeoff:
         "Converts files during the request and runs at most two at once, instead of using a job queue. That keeps the system simple, but a third request has to try again.",
@@ -66,6 +67,7 @@ const projects = [
       "Solo competitor entry predicting EV purchase adoption. Implemented leak-free out-of-fold target encoding, synthetic data forensics, and a weighted ensemble of LightGBM, CatBoost, and XGBoost with Optuna hyperparameter optimization.",
     tags: ["Python", "LightGBM", "XGBoost", "CatBoost", "Kaggle"],
     github: `${GH}/Koggle-Playground_Series_S6E9`,
+    writeup: "kaggle-s6e9-feature-ladder",
     competitionLink: "https://www.kaggle.com/competitions/playground-series-s6e9",
     caseStudy: {
       badge: "Competitive Machine Learning (Solo)",
@@ -674,7 +676,7 @@ export const Projects = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl glass hover:bg-surface text-foreground text-xs font-medium border border-border/60 transition-all ${
-                                  !project.link && !project.competitionLink ? "w-full" : "flex-1"
+                                  !project.link && !project.competitionLink && !project.writeup ? "w-full" : "flex-1"
                                 }`}
                               >
                                 <Github className="w-3.5 h-3.5" />
@@ -690,6 +692,16 @@ export const Projects = () => {
                               >
                                 <ExternalLink className="w-3.5 h-3.5 text-primary" />
                                 <span>Leaderboard</span>
+                              </a>
+                            )}
+                            {project.writeup && (
+                              <a
+                                href={`${import.meta.env.BASE_URL}writing/${project.writeup}.html`}
+                                aria-label={`${project.title} write-up`}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl glass hover:bg-surface text-foreground text-xs font-medium border border-border/60 transition-all"
+                              >
+                                <BookOpen className="w-3.5 h-3.5 text-primary" />
+                                <span>Write-up</span>
                               </a>
                             )}
                           </div>

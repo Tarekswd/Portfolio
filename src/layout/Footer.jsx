@@ -12,6 +12,7 @@ const footerLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
+  { href: `${import.meta.env.BASE_URL}writing.html`, label: "Write-ups" },
 ];
 
 export const Footer = () => {

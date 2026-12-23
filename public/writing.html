@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write-ups on security, QUIC and ML | Tarek Al Ahmadieh</title>
+  <meta name="description" content="Short technical write-ups by Tarek Al Ahmadieh: a QUIC bug in Meta&#x27;s mvfst, NestJS upload security, a Rust parser crash, pandas and Kaggle." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="writing/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="Write-ups on security, QUIC and ML | Tarek Al Ahmadieh" />
+  <meta property="og:description" content="Short technical write-ups by Tarek Al Ahmadieh: a QUIC bug in Meta&#x27;s mvfst, NestJS upload security, a Rust parser crash, pandas and Kaggle." />
+  <meta property="og:url" content="https://www.tatawek.com/writing.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Write-ups by Tarek Al Ahmadieh",
+  "url": "https://www.tatawek.com/writing.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  },
+  "hasPart": [
+    {
+      "@type": "TechArticle",
+      "headline": "Why one lost packet cost a QUIC handshake a full second",
+      "url": "https://www.tatawek.com/writing/quic-lost-clienthello-packet.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How a file name could run commands in my NestJS upload API",
+      "url": "https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "One changed byte made a Rust PE parser ask for 19 GB",
+      "url": "https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0",
+      "url": "https://www.tatawek.com/writing/pandas-groupby-rank-wrong-pyarrow-21.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Kaggle Playground S6E9: which features really raised the score",
+      "url": "https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html"
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="./">Tarek Al Ahmadieh</a></nav>
+<h1>Write-ups</h1>
+<p>Bugs I found, fixes I tested and experiments I measured, with links to the public evidence.</p>
+<ul class="list">
+<li><h2><a href="writing/quic-lost-clienthello-packet.html">Why one lost packet cost a QUIC handshake a full second</a></h2><p>A QUIC ClientHello split over two packets stalled for 1 second if one was lost. How I measured it in Meta&#x27;s mvfst, and the results after Meta&#x27;s fix.</p></li>
+<li><h2><a href="writing/nestjs-file-upload-command-injection.html">How a file name could run commands in my NestJS upload API</a></h2><p>My NestJS file converter put the upload&#x27;s file extension into a shell command. How the command injection worked, and the fix with spawn and content checks.</p></li>
+<li><h2><a href="writing/one-byte-19gb-allocation-pe-parser.html">One changed byte made a Rust PE parser ask for 19 GB</a></h2><p>A malformed Windows file made the Rust library lancelot allocate 19 GB and abort. How the unchecked Control Flow Guard count caused it, and the fix.</p></li>
+<li><h2><a href="writing/pandas-groupby-rank-wrong-pyarrow-21.html">pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</a></h2><p>pandas groupby().rank() returns wrong ranks on Windows with PyArrow 21.0.0. Versions 20 and 22 onwards are correct. How to check, and how to fix it.</p></li>
+<li><h2><a href="writing/kaggle-s6e9-feature-ladder.html">Kaggle Playground S6E9: which features really raised the score</a></h2><p>Digit features and in-fold target encoding raised one LightGBM from 0.94186 to 0.94550 AUC in Kaggle Playground S6E9. Each step measured on its own.</p></li>
+</ul>
+  </main>
+</body>
+
+</html>

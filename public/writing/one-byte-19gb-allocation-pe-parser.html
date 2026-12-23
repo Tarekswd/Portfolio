@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One changed byte, a 19 GB allocation (Rust PE parser)</title>
+  <meta name="description" content="A malformed Windows file made the Rust library lancelot allocate 19 GB and abort. How the unchecked Control Flow Guard count caused it, and the fix." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../writing/style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="One changed byte, a 19 GB allocation (Rust PE parser)" />
+  <meta property="og:description" content="A malformed Windows file made the Rust library lancelot allocate 19 GB and abort. How the unchecked Control Flow Guard count caused it, and the fix." />
+  <meta property="og:url" content="https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "One changed byte made a Rust PE parser ask for 19 GB",
+  "description": "A malformed Windows file made the Rust library lancelot allocate 19 GB and abort. How the unchecked Control Flow Guard count caused it, and the fix.",
+  "url": "https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html",
+  "mainEntityOfPage": "https://www.tatawek.com/writing/one-byte-19gb-allocation-pe-parser.html",
+  "image": "https://www.tatawek.com/og-image.jpg",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "keywords": [
+    "Rust",
+    "PE file format",
+    "Control Flow Guard",
+    "Malware analysis"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  }
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="../">Tarek Al Ahmadieh</a><a href="../writing.html">All write-ups</a></nav>
+<article>
+<h1>One changed byte made a Rust PE parser ask for 19 GB</h1>
+<p class="meta">By <a href="../">Tarek Al Ahmadieh</a>, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="answer"><strong>Short version:</strong> lancelot, a Rust library for analysing Windows programs, trusted a table size
+written in the file. Changing one byte made it request 19,193,813,620 bytes of memory, and the whole process stopped. The maintainer
+merged a fix the same day.</p>
+
+<h2>What happened</h2>
+<p>A Windows program can hold a table of valid call targets for Control Flow Guard. The file also says how many entries the table has.
+lancelot multiplied that count by the entry size and tried to read the result in one go, without checking it against the size of the
+file.</p>
+<p>I changed one byte at offset <code>0x1ae</code> of a public malware-analysis sample. That made the load configuration point at
+address 0, so the parser read its settings from the text at the start of the file:</p>
+<ul>
+<li>The count became <code>0x72676f72</code>, which is the letters "rogr" from the word "program".</li>
+<li>Each entry was taken to be 10 bytes.</li>
+<li>Together that is 19,193,813,620 bytes.</li>
+</ul>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 5"><pre><code>import lancelot
+lancelot.get_binexport2_from_bytes(data)
+# memory allocation of 19193813620 bytes failed
+# Aborted (exit 134)</code></pre></div>
+
+<h2>Why Python could not catch it</h2>
+<p>When this allocation fails, Rust stops the process instead of raising an error. FLOSS, Mandiant's string extraction tool, calls
+lancelot inside <code>except BaseException</code>, and it still died. For a tool that opens untrusted files, one bad file can end a
+whole batch.</p>
+
+<h2>The fix</h2>
+<p>I suggested checking that the table fits in the program before reading it. The merged fix does that in three steps:</p>
+<ol>
+<li>Multiply the count and the entry size with <code>checked_mul</code>, so an overflow is noticed.</li>
+<li>Check that the start and the end of the table are inside a section of the program.</li>
+<li>If either check fails, return no functions instead of reading.</li>
+</ol>
+<p>The maintainer also added two regression tests, one of them based on the one-byte change.</p>
+
+<h2>The general rule</h2>
+<p>Treat every count and length in a file as untrusted. Compare it with the data you really have <em>before</em> you allocate memory.
+Memory-safe languages prevent many bugs, but not this one.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/williballenthin/lancelot/issues/290">lancelot issue #290</a>: the report and how to reproduce it</li>
+<li><a href="https://github.com/williballenthin/lancelot/pull/292">lancelot pull request #292</a>: the fix by the maintainer</li>
+</ul>
+<p>Tested with python-lancelot 0.10.1 on Python 3.12.</p>
+</article>
+<footer>
+<p>I am a full-stack developer and security and machine learning researcher in Lebanon, working remotely.
+<a href="../#contact">Contact me</a> about a project or research.</p>
+<h2>More write-ups</h2>
+<ul>
+<li><a href="quic-lost-clienthello-packet.html">Why one lost packet cost a QUIC handshake a full second</a></li>
+<li><a href="nestjs-file-upload-command-injection.html">How a file name could run commands in my NestJS upload API</a></li>
+<li><a href="pandas-groupby-rank-wrong-pyarrow-21.html">pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</a></li>
+<li><a href="kaggle-s6e9-feature-ladder.html">Kaggle Playground S6E9: which features really raised the score</a></li>
+</ul>
+</footer>
+  </main>
+</body>
+
+</html>

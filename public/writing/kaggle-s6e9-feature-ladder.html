@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaggle S6E9: which features raised the score</title>
+  <meta name="description" content="Digit features and in-fold target encoding raised one LightGBM from 0.94186 to 0.94550 AUC in Kaggle Playground S6E9. Each step measured on its own." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../writing/style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="Kaggle S6E9: which features raised the score" />
+  <meta property="og:description" content="Digit features and in-fold target encoding raised one LightGBM from 0.94186 to 0.94550 AUC in Kaggle Playground S6E9. Each step measured on its own." />
+  <meta property="og:url" content="https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Kaggle Playground S6E9: which features really raised the score",
+  "description": "Digit features and in-fold target encoding raised one LightGBM from 0.94186 to 0.94550 AUC in Kaggle Playground S6E9. Each step measured on its own.",
+  "url": "https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html",
+  "mainEntityOfPage": "https://www.tatawek.com/writing/kaggle-s6e9-feature-ladder.html",
+  "image": "https://www.tatawek.com/og-image.jpg",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "keywords": [
+    "Kaggle",
+    "LightGBM",
+    "Target encoding",
+    "Feature engineering"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  }
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="../">Tarek Al Ahmadieh</a><a href="../writing.html">All write-ups</a></nav>
+<article>
+<h1>Kaggle Playground S6E9: which features really raised the score</h1>
+<p class="meta">By <a href="../">Tarek Al Ahmadieh</a>, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="answer"><strong>Short version:</strong> with one LightGBM and fixed settings, digit features added 0.0016 AUC and
+target encoding inside each fold added 0.0017. Frequency encoding added very little. My final blend placed 167th of 3,575.</p>
+
+<h2>The task</h2>
+<p>Playground Series S6E9 asked who will buy an electric car. The training data has 668,665 rows, 17.5% of them buyers, and the score is
+ROC AUC. The data is synthetic.</p>
+
+<h2>One change at a time</h2>
+<p>I kept the model, its settings and the five folds the same, and changed only the features:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Score after each feature step"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">Features</th><th scope="col">AUC</th><th scope="col">Gain</th></tr></thead>
+<tbody>
+<tr><td>Raw columns and 6 simple features</td><td>18</td><td>0.94186</td><td></td></tr>
+<tr><td>Add the digits of each number</td><td>34</td><td>0.94345</td><td>+0.00160</td></tr>
+<tr><td>Add how common each value is</td><td>47</td><td>0.94382</td><td>+0.00037</td></tr>
+<tr><td>Add target encoding inside each fold</td><td>86</td><td><strong>0.94550</strong></td><td>+0.00168</td></tr>
+</tbody>
+</table></div>
+<p>The scores are out-of-fold: every row is scored by a model that did not train on it. The order of the steps follows a public
+XGBoost notebook. I measured it again on LightGBM.</p>
+
+<h2>Why digits helped</h2>
+<p>Part of the gain is simple. 9.2% of incomes are exactly 30,000, and only 4.4% of those people buy, compared with 18.8% of the
+others. Digit features make that group easy to find. Without those rows, the digit pattern is much weaker.</p>
+
+<h2>Target encoding without leaking the answer</h2>
+<p>Target encoding replaces a value with its average result. If you calculate it on all rows, each row sees its own answer and the
+score looks too good. Fit it on the training part of each fold only:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 8"><pre><code>enc = TargetEncoder(smooth=10, cv=5, random_state=42, target_type="binary")
+train_enc = enc.fit_transform(X_train[cols].astype(str), y_train)
+valid_enc = enc.transform(X_valid[cols].astype(str))</code></pre></div>
+<p>I used three levels of smoothing: <code>auto</code>, 10 and 100.</p>
+
+<h2>What the leaderboard hides</h2>
+<p>I compared five of the top public blends. Their predictions had a rank correlation of at least 0.9995, so they were almost the same
+answer. Differences in the fourth or fifth decimal say little about which model is better.</p>
+
+<h2>Final result</h2>
+<p>The final submission blended a ridge model, LightGBM and CatBoost. It scored 0.94560 on the private leaderboard, which is the top
+4.7%.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/Tarekswd/Koggle-Playground_Series_S6E9">Code and notebook on GitHub</a></li>
+<li><a href="https://www.kaggle.com/competitions/playground-series-s6e9">The competition on Kaggle</a></li>
+</ul>
+</article>
+<footer>
+<p>I am a full-stack developer and security and machine learning researcher in Lebanon, working remotely.
+<a href="../#contact">Contact me</a> about a project or research.</p>
+<h2>More write-ups</h2>
+<ul>
+<li><a href="quic-lost-clienthello-packet.html">Why one lost packet cost a QUIC handshake a full second</a></li>
+<li><a href="nestjs-file-upload-command-injection.html">How a file name could run commands in my NestJS upload API</a></li>
+<li><a href="one-byte-19gb-allocation-pe-parser.html">One changed byte made a Rust PE parser ask for 19 GB</a></li>
+<li><a href="pandas-groupby-rank-wrong-pyarrow-21.html">pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</a></li>
+</ul>
+</footer>
+  </main>
+</body>
+
+</html>

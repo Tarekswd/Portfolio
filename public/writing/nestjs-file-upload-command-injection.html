@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NestJS file upload: command injection by file name</title>
+  <meta name="description" content="My NestJS file converter put the upload&#x27;s file extension into a shell command. How the command injection worked, and the fix with spawn and content checks." />
+  <meta name="author" content="Tarek Al Ahmadieh" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../writing/style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tarek Al Ahmadieh" />
+  <meta property="og:title" content="NestJS file upload: command injection by file name" />
+  <meta property="og:description" content="My NestJS file converter put the upload&#x27;s file extension into a shell command. How the command injection worked, and the fix with spawn and content checks." />
+  <meta property="og:url" content="https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html" />
+  <meta property="og:image" content="https://www.tatawek.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How a file name could run commands in my NestJS upload API",
+  "description": "My NestJS file converter put the upload's file extension into a shell command. How the command injection worked, and the fix with spawn and content checks.",
+  "url": "https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html",
+  "mainEntityOfPage": "https://www.tatawek.com/writing/nestjs-file-upload-command-injection.html",
+  "image": "https://www.tatawek.com/og-image.jpg",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "keywords": [
+    "NestJS",
+    "Node.js",
+    "Command injection",
+    "File upload security"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.tatawek.com/#person",
+    "name": "Tarek Al Ahmadieh",
+    "url": "https://www.tatawek.com/"
+  }
+}
+  </script>
+  <script defer src="https://www.rampify.dev/tracker.js" data-site-id="65eeebb3-ecd2-46e5-af5e-2ff4904f7e39"></script>
+</head>
+
+<body>
+  <main>
+<nav aria-label="Main"><a href="../">Tarek Al Ahmadieh</a><a href="../writing.html">All write-ups</a></nav>
+<article>
+<h1>How a file name could run commands in my NestJS upload API</h1>
+<p class="meta">By <a href="../">Tarek Al Ahmadieh</a>, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="answer"><strong>Short version:</strong> my file converter built a shell command that contained the uploaded file's
+extension. A file named <code>a.$(mkdir pwned)</code> could run a command on the server. The fix is to call the program without a
+shell, choose the file name yourself and check the content of the file instead of its name.</p>
+
+<h2>The vulnerable code</h2>
+<p>The API used LibreOffice to turn Word files into PDF. This is the old code, shortened:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 1"><pre><code>const ext = file.originalname.split('.').pop()?.toLowerCase();
+const inputPath = path.join(tmpDir, `input.${ext || 'docx'}`);
+
+const cmd = `"${sofficePath}" --headless --convert-to pdf --outdir "${tmpDir}" "${inputPath}"`;
+await execAsync(cmd);</code></pre></div>
+<p>It looks safe because the name is replaced with <code>input</code> and the path is in quotes. But the extension still comes from
+the user, and <code>exec</code> starts a shell. Double quotes do not stop <code>$(...)</code> or backticks in a Unix shell.</p>
+<p>The check that let a file through also trusted the MIME type, which the sender chooses.</p>
+
+<h2>Fix 1: no shell</h2>
+<p><code>spawn</code> with a list of arguments starts the program directly, so no shell reads the text:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 2"><pre><code>const child = spawn('soffice', [
+  '--headless', '--convert-to', 'pdf',
+  '--outdir', tmpDir,
+  inputPath
+], { stdio: 'ignore' });</code></pre></div>
+<p>Do not add <code>shell: true</code>, because that brings the problem back.</p>
+
+<h2>Fix 2: decide the type from the content</h2>
+<p>The server now reads the first bytes of the file and picks the extension itself, so it can only be <code>doc</code> or
+<code>docx</code>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 3"><pre><code>private detectWordType(buffer: Buffer): 'doc' | 'docx' | null {
+  if (buffer.subarray(0, 2).toString() === 'PK') {
+    return buffer.includes('word/document') ? 'docx' : null;
+  }
+  return buffer.subarray(0, 8).equals(OLE_MAGIC) &amp;&amp;
+    buffer.includes('WordDocument', 0, 'utf16le')
+    ? 'doc'
+    : null;
+}</code></pre></div>
+<p>This is a filter, not proof that a file is harmless. It keeps HTML, RTF and spreadsheets renamed to <code>.docx</code> away from
+LibreOffice.</p>
+
+<h2>Fix 3: limit what a bad file can do</h2>
+<ul>
+<li>Uploads are limited to 20 MB, and text files to 1 MB.</li>
+<li>Only two conversions run at once. A third gets a 503 response.</li>
+<li>A conversion that hangs is stopped after 60 seconds.</li>
+<li>LibreOffice runs with macros, active content and outside links turned off in its settings.</li>
+</ul>
+
+<h2>Test it with hostile names</h2>
+<p>The test uploads these names and checks that no command ran:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Code example 4"><pre><code>a.$(mkdir pwned)
+a.`mkdir pwned`
+a.docx"; mkdir pwned; "
+a.docx" &amp; mkdir pwned &amp; "</code></pre></div>
+<p>One limit: the automated tests use a stand-in for LibreOffice, so they check how it is started and configured, not how LibreOffice
+itself behaves.</p>
+
+<h2>Checklist for file uploads</h2>
+<ul>
+<li>Never put user input into a shell command, not even the extension.</li>
+<li>Choose the name on disk yourself.</li>
+<li>Check the content. The name and the MIME type both come from the sender.</li>
+<li>Limit the size, the running time and the number of jobs at once.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/Tarekswd/file-converter">The file converter on GitHub</a>, with the fix and its tests</li>
+<li><a href="https://nodejs.org/api/child_process.html">Node.js documentation for child_process</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">OWASP File Upload Cheat Sheet</a></li>
+</ul>
+</article>
+<footer>
+<p>I am a full-stack developer and security and machine learning researcher in Lebanon, working remotely.
+<a href="../#contact">Contact me</a> about a project or research.</p>
+<h2>More write-ups</h2>
+<ul>
+<li><a href="quic-lost-clienthello-packet.html">Why one lost packet cost a QUIC handshake a full second</a></li>
+<li><a href="one-byte-19gb-allocation-pe-parser.html">One changed byte made a Rust PE parser ask for 19 GB</a></li>
+<li><a href="pandas-groupby-rank-wrong-pyarrow-21.html">pandas groupby rank gives wrong results on Windows: check for PyArrow 21.0.0</a></li>
+<li><a href="kaggle-s6e9-feature-ladder.html">Kaggle Playground S6E9: which features really raised the score</a></li>
+</ul>
+</footer>
+  </main>
+</body>
+
+</html>
