@@ -284,8 +284,8 @@ export const Contact = () => {
             </span>
           </h2>
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            Have a project in mind? I'd love to hear about it. Send me a message
-            and let's discuss how we can work together.
+            Have a web project or a research idea in mind? Send me a message and
+            let's discuss how we can work together.
           </p>
         </div>
 
@@ -572,11 +572,11 @@ export const Contact = () => {
                 <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                 <span className="font-medium">Currently Available</span>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                I'm currently open to new opportunities and exciting projects.
-                If you have something in mind, don't hesitate to reach out. I'm always eager to collaborate and create amazing things together.
-                Let's talk!
-              </p>
+              <ul className="list-disc pl-4 space-y-2 text-muted-foreground text-sm leading-relaxed marker:text-primary">
+                <li>Machine learning and deep learning research, including medical imaging</li>
+                <li>Cybersecurity research: fuzzing, network protocols, post-quantum cryptography and web app security</li>
+                <li>Full-stack web development: freelance and contract work</li>
+              </ul>
             </div>
           </div>
         </div>

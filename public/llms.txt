@@ -1,4 +1,4 @@
-# Tarek Al Ahmadieh — Freelance Full-Stack Developer | Security • Machine Learning • Open-Source Contributor
+# Tarek Al Ahmadieh — Freelance Full-Stack Developer | Machine Learning & Cybersecurity Researcher
 
 > Portfolio: https://www.tatawek.com/
 > Contact: tarek.ahmadieh2006@gmail.com
@@ -7,7 +7,12 @@
 > LinkedIn: https://www.linkedin.com/in/tarek-ahmadieh-05b4a3227/
 
 ## Professional Overview
-Tarek Al Ahmadieh is a freelance full-stack developer in Lebanon, available remotely for contract work. He builds web apps with React, NestJS, TypeScript and PostgreSQL, finds and fixes bugs in open-source security and networking tools, and researches medical AI.
+Tarek Al Ahmadieh is a freelance full-stack developer and researcher in Lebanon, working remotely. The work covers web apps built with React, NestJS, TypeScript and PostgreSQL, bug finding and fixes in open-source security and networking tools, and medical AI research.
+
+Available for:
+- Machine learning and deep learning research, including medical imaging
+- Cybersecurity research: fuzzing, network protocols, post-quantum cryptography and web app security
+- Full-stack web development, freelance and contract
 
 ## Experience
 - **Bader, AI Job-Matching Platform for Lebanese Talent (AIT) (Dec 2026)**: Project Coordinator. Coordinated 7 developers from first commit to merged release in 13 days; led frontend security hardening (secure cookies, Content Security Policy, account deletion) and the migration of the frontend to strict TypeScript; full Arabic support.

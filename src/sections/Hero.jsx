@@ -81,21 +81,21 @@ export const Hero = () => {
             <div className="animate-fade-in">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Freelance full-stack developer for hire
+                Open to freelance work and research
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Full-stack <span className="text-primary glow-text">web apps,</span>
+                Secure <span className="text-primary glow-text">web apps.</span>
                 <br />
                 <span className="font-serif italic font-normal text-white">
-                  built to be secure.
+                  AI and security research.
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I am <strong className="text-foreground font-semibold">Tarek Al Ahmadieh</strong> — a freelance full-stack developer in Lebanon, available remotely for contract work. I build web apps with React, NestJS and PostgreSQL. I also find and fix bugs in open-source security and networking tools, and research medical AI.
+                Hi, I am <strong className="text-foreground font-semibold">Tarek Al Ahmadieh</strong> — a freelance full-stack developer and researcher in Lebanon, working remotely. I build web apps with React, NestJS and PostgreSQL. I am also available for research in machine learning, deep learning and cybersecurity.
               </p>
             </div>
 
@@ -156,7 +156,7 @@ export const Hero = () => {
                   src={`${import.meta.env.BASE_URL}profile-photo-990.webp`}
                   srcSet={`${import.meta.env.BASE_URL}profile-photo-640.webp 640w, ${import.meta.env.BASE_URL}profile-photo-990.webp 990w`}
                   sizes="(max-width: 512px) 85vw, 432px"
-                  alt="Portrait of Tarek Al Ahmadieh, software engineer"
+                  alt="Portrait of Tarek Al Ahmadieh, full-stack developer and researcher"
                   width="448"
                   height="560"
                   className="w-full aspect-[4/5] object-cover rounded-2xl"
@@ -167,7 +167,7 @@ export const Hero = () => {
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-green-500 rounded-full animate-pulse" />
                     <span className="text-xs sm:text-sm font-medium">
-                      Available for work
+                      Open to work and research
                     </span>
                   </div>
                 </div>

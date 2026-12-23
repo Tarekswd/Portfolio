@@ -28,7 +28,7 @@ export const Footer = () => {
           </div>
           <div className="flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary/20 text-xs font-medium text-foreground">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span>Open for Full-Stack &amp; Contract Roles</span>
+            <span>Open for Web, ML/DL &amp; Cybersecurity Research</span>
           </div>
         </div>
 
