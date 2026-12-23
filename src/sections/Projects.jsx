@@ -45,6 +45,20 @@ const projects = [
     },
   },
   {
+    title: "File Converter",
+    category: "Web",
+    outcome: "Word and text files to PDF, and images to JPEG, PNG or WebP",
+    description:
+      "Full-stack file converter with a React frontend, a NestJS API and PostgreSQL. Security-hardened: it checks what each upload really contains, limits sign-in attempts, verifies payment webhook signatures, and has automated tests for command injection and forged tokens.",
+    image: `${import.meta.env.BASE_URL}projects/project2.png`,
+    tags: ["React", "NestJS", "TypeScript", "PostgreSQL", "GraphQL", "Docker"],
+    github: `${GH}/file-converter`,
+    caseStudy: {
+      tradeoff:
+        "Converts files during the request and runs at most two at once, instead of using a job queue. That keeps the system simple, but a third request has to try again.",
+    },
+  },
+  {
     title: "Kaggle Playground S6E9 — Top 4.7%",
     category: "AI / ML",
     outcome: "Solo entry ranked 167 / 3,575 worldwide (0.94560 ROC-AUC)",
@@ -215,8 +229,9 @@ export const Projects = () => {
           </h2>
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
             From medical-imaging AI research and Kaggle competitions to
-            security & privacy engineering (post-quantum cryptography,
-            Tor/PIR), indie games on itch.io and low-level C projects.
+            full-stack web apps, security & privacy engineering (post-quantum
+            cryptography, Tor/PIR), indie games on itch.io and low-level C
+            projects.
           </p>
         </header>
 
