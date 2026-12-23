@@ -17,7 +17,6 @@ export const Navbar = () => {
       <nav aria-label="Main" className="container mx-auto px-6 flex items-center justify-between">
         <a
           href="#home"
-          aria-label="Tarek Al Ahmadieh, Developer and Researcher"
           className="group flex items-center gap-2.5 animate-fade-in animation-delay-200"
         >
           <span className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">

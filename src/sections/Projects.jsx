@@ -47,25 +47,15 @@ const projects = [
   {
     title: "File Converter Platform",
     category: "Web",
-    outcome: "Sub-2s conversion on standard <10MB files across 15+ formats",
+    outcome: "Converts images between JPEG, PNG and WebP, and Word or text files to PDF",
     description:
-      "Full-stack file conversion engine for images, documents, and PDFs. Built with NestJS asynchronous worker pipelines, Sharp memory-efficient stream processing, Dockerized microservices, and PostgreSQL with Prisma ORM.",
+      "Full-stack file converter with a React frontend and a NestJS API. Uses Sharp for images and LibreOffice for Word files, with JWT sign-in, a PostgreSQL log of every conversion through TypeORM, and Docker Compose to run it all.",
     image: `${import.meta.env.BASE_URL}projects/project2.png`,
     tags: ["React", "NestJS", "TypeScript", "PostgreSQL", "Docker", "Sharp"],
     github: `${GH}/file-converter`,
     caseStudy: {
-      badge: "Full-Stack Web Architecture",
-      subtitle: "Asynchronous stream-buffered file processing engine",
-      problem:
-        "Processing user-uploaded images and documents synchronously in Node.js quickly consumes V8 heap memory and blocks the event loop under concurrent traffic, leading to 504 timeouts and degraded responsiveness.",
-      solution:
-        "Engineered an asynchronous pipeline that handles conversions using streaming chunk buffers (Sharp for imagery, PDF-Lib for document manipulation) coupled with Dockerized background processing and PostgreSQL job tracking via Prisma ORM.",
       tradeoff:
-        "Stream-buffered workers trade a slight CPU per-chunk parsing overhead in exchange for predictable constant memory usage (~40MB RAM under high concurrency vs >500MB when buffering full files in memory).",
-      benchmarks:
-        "Tested across 15+ formats (PNG, JPEG, WebP, AVIF, TIFF, PDF, etc.) with payloads up to 10MB, maintaining sub-2.0s completion times and zero memory leaks under load testing.",
-      security:
-        "MIME-type magic byte header verification to reject masquerading binaries, stateless JWT auth with refresh tokens, and strict per-user rate limiting.",
+        "Converts each file in memory within the request instead of using a job queue. That keeps the system simple, at the cost of a 20 MB upload limit.",
     },
   },
   {
@@ -158,18 +148,18 @@ const projects = [
   {
     title: "HTTP Server in C",
     category: "Systems (C)",
-    outcome: "Zero-dependency high-concurrency server on Linux TCP sockets",
+    outcome: "Serves an HTML page over raw Linux TCP sockets",
     description:
-      "Complete HTTP/1.1 web server written entirely from scratch in C, implementing POSIX socket operations, HTTP request parsing, and response formatting.",
+      "Small learning project in C with no external libraries: opens a TCP socket, reads a GET request and sends back an HTML page.",
     tags: ["C", "Linux Sockets", "TCP/IP", "Networking"],
     github: `${GH}/http_server`,
   },
   {
     title: "QR Code Generator in C",
     category: "Systems (C)",
-    outcome: "Native CLI PNG generator with zero external library footprint",
+    outcome: "Command-line tool that turns text into a PNG QR code",
     description:
-      "Fast command-line QR matrix encoder in pure C leveraging Nayuki's algorithm and TinyPngOut for binary image rendering.",
+      "Command-line QR code generator in C, built on Nayuki's QR encoder and TinyPngOut libraries.",
     tags: ["C", "Image Encoding", "Algorithms"],
     github: `${GH}/QR_Code_Generator`,
   },

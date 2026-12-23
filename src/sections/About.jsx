@@ -23,7 +23,7 @@ const highlights = [
     icon: Terminal,
     title: "Systems & Low-Level C/Rust",
     description:
-      "Linux TCP socket programming, HTTP servers built from scratch in C, x86 Assembly fundamentals, and Rust for memory-safe systems and onion-service infrastructure.",
+      "Linux TCP socket programming, a small HTTP server in C, x86 Assembly fundamentals, and Rust for memory-safe systems and onion-service infrastructure.",
   },
 ];
 

@@ -37,7 +37,9 @@ function renderSafeMarkdown(text) {
   let html = text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
   // Multi-line code block: ```code```
   html = html.replace(
@@ -75,19 +77,8 @@ function renderSafeMarkdown(text) {
   return html;
 }
 
-// Safe HTML sanitizer for preview (strips scripts, iframes, and on* event handlers)
-function sanitizeHtml(rawHtml) {
-  if (!rawHtml) return '<p class="text-muted-foreground italic">Nothing to preview yet...</p>';
-  let clean = rawHtml
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
-    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
-    .replace(/<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/gi, "")
-    .replace(/<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/gi, "")
-    .replace(/on\w+\s*=\s*(["'][^"']*["']|[^\s>]+)/gi, "")
-    .replace(/javascript:[^"'\s]+/gi, "#");
-
-  return clean;
-}
+// Matches the site's dark theme inside the HTML preview's iframe.
+const previewStyle = "<style>body{margin:12px 16px;color:#f0f2f5;font:14px/1.6 Inter,sans-serif}a{color:#20b2a6}</style>";
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -314,6 +305,7 @@ export const Contact = () => {
                   type="text"
                   autoComplete="name"
                   required
+                  maxLength={100}
                   placeholder="Your name..."
                   value={formData.name}
                   onChange={(e) =>
@@ -334,6 +326,7 @@ export const Contact = () => {
                   type="email"
                   autoComplete="email"
                   required
+                  maxLength={254}
                   placeholder="your@email.com"
                   value={formData.email}
                   onChange={(e) =>
@@ -475,6 +468,7 @@ export const Contact = () => {
                     name="message"
                     rows={5}
                     required
+                    maxLength={5000}
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
@@ -488,14 +482,19 @@ export const Contact = () => {
                     }
                     className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none text-sm font-sans"
                   />
+                ) : messageMode === "html" ? (
+                  // The empty sandbox makes the browser block scripts, forms and access to this page.
+                  <iframe
+                    title="Message preview"
+                    sandbox=""
+                    srcDoc={previewStyle + formData.message}
+                    className="w-full h-[180px] bg-surface/90 rounded-xl border border-border/60"
+                  />
                 ) : (
                   <div
                     className="w-full min-h-[140px] max-h-[220px] overflow-y-auto px-4 py-3 bg-surface/90 rounded-xl border border-border/60 text-sm leading-relaxed"
                     dangerouslySetInnerHTML={{
-                      __html:
-                        messageMode === "markdown"
-                          ? renderSafeMarkdown(formData.message)
-                          : sanitizeHtml(formData.message),
+                      __html: renderSafeMarkdown(formData.message),
                     }}
                   />
                 )}

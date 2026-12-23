@@ -24,7 +24,7 @@ export const Footer = () => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-8 mb-8 border-b border-border/40 text-xs sm:text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">
             <MapPin className="w-4 h-4 text-primary shrink-0" />
-            <span>Mount Lebanon, Lebanon • Available Globally (UTC+3 / Remote)</span>
+            <span>Mount Lebanon, Lebanon • Available Globally (UTC+2/+3, Remote)</span>
           </div>
           <div className="flex items-center gap-2 px-3 py-1 rounded-full glass border border-primary/20 text-xs font-medium text-foreground">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
